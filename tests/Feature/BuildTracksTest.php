@@ -106,6 +106,17 @@ class BuildTracksTest extends TestCase
         $this->artisan('tracks:build', ['topic' => 'nope'])->assertFailed();
     }
 
+    public function test_changing_tts_secret_does_not_force_rebuild(): void
+    {
+        $this->artisan('tracks:build', ['topic' => 'first'])->assertSuccessful();
+
+        config(['audio.tts.yandex.api_key' => 'другой-ключ']);
+
+        $this->artisan('tracks:build', ['topic' => 'first'])
+            ->expectsOutputToContain('без изменений')
+            ->assertSuccessful();
+    }
+
     private function probe(string $file, string $entries): string
     {
         return trim(Process::run([

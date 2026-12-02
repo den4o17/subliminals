@@ -38,8 +38,12 @@ php85 artisan tracks:build тема --voice-db=-6   # громкий голос,
 ```
 
 Настройки звука - `config/audio.php`: громкость голоса, пауза, битрейт, список фонов.
-Синтез речи выбирается через `TTS_DRIVER`: `say` (голос macOS, только разработка), `tone` (сигнал, для тестов).
-Боевой провайдер добавляется как еще один класс с интерфейсом `App\Audio\Contracts\TtsProvider`.
+Синтез речи выбирается через `TTS_DRIVER`: `say` (голос macOS, только разработка), `tone` (сигнал, для тестов),
+`yandex` (Yandex SpeechKit, боевой). SpeechKit берет ключи из `YANDEX_API_KEY` и `YANDEX_FOLDER_ID`,
+голос и скорость задаются через `TTS_YANDEX_VOICE` и `TTS_YANDEX_SPEED`. У ключа должна быть роль
+`ai.speechkit-tts.user` (или область `yc.ai.speechkitTts.execute`); иначе заведите отдельный ключ
+в `TTS_YANDEX_API_KEY`. Другой провайдер добавляется как еще один класс с интерфейсом
+`App\Audio\Contracts\TtsProvider`.
 
 Треки лежат на диске `AUDIO_DISK`: `public` локально, `s3` на бою. Чтобы выложить треки,
 соберите их локально с боевыми ключами хранилища (`AUDIO_DISK=s3 php85 artisan tracks:build --force`)
@@ -84,9 +88,10 @@ AWS_ACCESS_KEY_ID=...  AWS_SECRET_ACCESS_KEY=...  AWS_BUCKET=...
 AWS_DEFAULT_REGION=...  AWS_ENDPOINT=...  AWS_URL=...   # публичный адрес бакета
 METRIKA_ID=...
 YANDEX_VERIFICATION=...
-YANDEX_API_KEY=...  YANDEX_FOLDER_ID=...                # генератор по цели
+YANDEX_API_KEY=...  YANDEX_FOLDER_ID=...                # YandexGPT и SpeechKit
 MAIL_MAILER=smtp  MAIL_HOST=...  MAIL_FROM_ADDRESS=...    # письмо со ссылкой на трек
-TTS_DRIVER=...            # боевой синтез речи: драйвера say на сервере нет
+TTS_DRIVER=yandex         # боевой синтез речи: драйвера say на сервере нет
+TTS_YANDEX_VOICE=alena    # голос SpeechKit, скорость - TTS_YANDEX_SPEED (по умолчанию 0.9)
 ```
 
 Шаги при каждой выкладке:

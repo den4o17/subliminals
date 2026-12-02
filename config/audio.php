@@ -14,11 +14,18 @@ return [
     /*
      * Синтез речи. say - системный голос macOS, только для разработки.
      * tone - короткий сигнал вместо фразы: для тестов и машин без синтеза.
-     * Боевой провайдер добавляется сюда же, остальной конвейер от него не зависит.
+     * yandex - Yandex SpeechKit, боевой провайдер; использует те же ключи, что YandexGPT.
      */
     'tts' => [
         'driver' => env('TTS_DRIVER', 'say'),
         'say' => ['voice' => env('TTS_SAY_VOICE', 'Milena')],
+        'yandex' => [
+            'api_key' => env('TTS_YANDEX_API_KEY', env('YANDEX_API_KEY', '')),
+            'folder_id' => env('TTS_YANDEX_FOLDER_ID', env('YANDEX_FOLDER_ID', '')),
+            'voice' => env('TTS_YANDEX_VOICE', 'alena'),
+            'speed' => (float) env('TTS_YANDEX_SPEED', 0.9),
+            'url' => env('TTS_YANDEX_URL', 'https://tts.api.cloud.yandex.net/speech/v1/tts:synthesize'),
+        ],
     ],
 
     // Сведение. Громкости в дБ относительно исходника: голос должен быть тише фона.

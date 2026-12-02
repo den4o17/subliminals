@@ -63,6 +63,7 @@ class BuildTracks extends Command
 
     /**
      * Отпечаток всего, от чего зависит звук: изменился - трек пересобирается.
+     * Секреты сюда не входят: смена ключа не должна пересобирать все треки.
      */
     private function hash(array $affirmations, array $spec, ?float $voiceDb): string
     {
@@ -74,7 +75,20 @@ class BuildTracks extends Command
             $voiceDb ?? config('audio.voice_db'),
             config('audio.background_db'),
             config('audio.pause_seconds'),
-            config('audio.tts'),
+            $this->ttsFingerprint(),
         ]));
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    private function ttsFingerprint(): array
+    {
+        return [
+            'driver' => config('audio.tts.driver'),
+            'say_voice' => config('audio.tts.say.voice'),
+            'yandex_voice' => config('audio.tts.yandex.voice'),
+            'yandex_speed' => config('audio.tts.yandex.speed'),
+        ];
     }
 }

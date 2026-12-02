@@ -5,6 +5,7 @@ namespace App\Providers;
 use App\Audio\Contracts\TtsProvider;
 use App\Audio\Tts\SayTts;
 use App\Audio\Tts\ToneTts;
+use App\Audio\Tts\YandexSpeechKitTts;
 use App\Content\ArticleRepository;
 use App\Content\TopicRepository;
 use App\Content\TrackManifest;
@@ -39,6 +40,14 @@ class AppServiceProvider extends ServiceProvider
         $this->app->bind(TtsProvider::class, fn () => match (config('audio.tts.driver')) {
             'say' => new SayTts(config('audio.tts.say.voice')),
             'tone' => new ToneTts(config('audio.ffmpeg')),
+            'yandex' => new YandexSpeechKitTts(
+                (string) config('audio.tts.yandex.api_key'),
+                (string) config('audio.tts.yandex.folder_id'),
+                (string) config('audio.tts.yandex.voice'),
+                (float) config('audio.tts.yandex.speed'),
+                (string) config('audio.tts.yandex.url'),
+                config('audio.ffmpeg'),
+            ),
             default => throw new InvalidArgumentException('Неизвестный TTS_DRIVER: '.config('audio.tts.driver')),
         });
     }
