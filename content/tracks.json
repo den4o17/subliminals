@@ -1,0 +1,226 @@
+{
+    "sabliminal-dlya-muzhchin": {
+        "1": {
+            "title": "Короткий",
+            "file": "tracks/sabliminal-dlya-muzhchin/1.mp3",
+            "duration": 600,
+            "background": "розовый шум",
+            "hash": "533a096d0c5ec84b1081a9698c362175ee3eda43"
+        },
+        "2": {
+            "title": "Длинный",
+            "file": "tracks/sabliminal-dlya-muzhchin/2.mp3",
+            "duration": 1200,
+            "background": "коричневый шум",
+            "hash": "2c6794f97f00ba8f4cefd6e349b8c4163c51b9ac"
+        }
+    },
+    "sabliminal-na-dengi": {
+        "1": {
+            "title": "Короткий",
+            "file": "tracks/sabliminal-na-dengi/1.mp3",
+            "duration": 600,
+            "background": "розовый шум",
+            "hash": "b1dc5512db8e06371d2c3cde069be7c960cddbfb"
+        },
+        "2": {
+            "title": "Длинный",
+            "file": "tracks/sabliminal-na-dengi/2.mp3",
+            "duration": 1200,
+            "background": "коричневый шум",
+            "hash": "7940796992d9ebf6a271106aa77e3648f9032630"
+        }
+    },
+    "sabliminal-na-energiyu": {
+        "1": {
+            "title": "Короткий",
+            "file": "tracks/sabliminal-na-energiyu/1.mp3",
+            "duration": 600,
+            "background": "розовый шум",
+            "hash": "4c0224cb2e061bc650ed5af3d96821d4272a6af8"
+        },
+        "2": {
+            "title": "Длинный",
+            "file": "tracks/sabliminal-na-energiyu/2.mp3",
+            "duration": 1200,
+            "background": "коричневый шум",
+            "hash": "e6c86d614f43dfd8f44add2c899777bd09e86dc8"
+        }
+    },
+    "sabliminal-na-ispolnenie-zhelanij": {
+        "1": {
+            "title": "Короткий",
+            "file": "tracks/sabliminal-na-ispolnenie-zhelanij/1.mp3",
+            "duration": 600,
+            "background": "розовый шум",
+            "hash": "f774096c9c3658765409fb699e7e4fefd8ab5bc0"
+        },
+        "2": {
+            "title": "Длинный",
+            "file": "tracks/sabliminal-na-ispolnenie-zhelanij/2.mp3",
+            "duration": 1200,
+            "background": "коричневый шум",
+            "hash": "1ce11506024d2b45ad613d8a43f8478253f4b40c"
+        }
+    },
+    "sabliminal-na-klientov": {
+        "1": {
+            "title": "Короткий",
+            "file": "tracks/sabliminal-na-klientov/1.mp3",
+            "duration": 600,
+            "background": "розовый шум",
+            "hash": "0218dd3acb49ce71a32fa0cbbfac0f20765d6436"
+        },
+        "2": {
+            "title": "Длинный",
+            "file": "tracks/sabliminal-na-klientov/2.mp3",
+            "duration": 1200,
+            "background": "коричневый шум",
+            "hash": "9c782f6cb36add724c09d38916fd6f8289af1f92"
+        }
+    },
+    "sabliminal-na-krasotu": {
+        "1": {
+            "title": "Короткий",
+            "file": "tracks/sabliminal-na-krasotu/1.mp3",
+            "duration": 600,
+            "background": "розовый шум",
+            "hash": "0006c0b31ed3c2f32ce7eab6423b9e179251eef8"
+        },
+        "2": {
+            "title": "Длинный",
+            "file": "tracks/sabliminal-na-krasotu/2.mp3",
+            "duration": 1200,
+            "background": "коричневый шум",
+            "hash": "36b0caec4ba05f9736f4199e8f425d35af6599db"
+        }
+    },
+    "sabliminal-na-lyubov": {
+        "1": {
+            "title": "Короткий",
+            "file": "tracks/sabliminal-na-lyubov/1.mp3",
+            "duration": 600,
+            "background": "розовый шум",
+            "hash": "988672519208d65631bec3396b1f03d77ee0596f"
+        },
+        "2": {
+            "title": "Длинный",
+            "file": "tracks/sabliminal-na-lyubov/2.mp3",
+            "duration": 1200,
+            "background": "коричневый шум",
+            "hash": "e9bbcd45b2590980f2675a9ef86fdcb190cb07eb"
+        }
+    },
+    "sabliminal-na-otnosheniya": {
+        "1": {
+            "title": "Короткий",
+            "file": "tracks/sabliminal-na-otnosheniya/1.mp3",
+            "duration": 600,
+            "background": "розовый шум",
+            "hash": "af868db0d3bab3dd22b19a93c593daf83e7ea400"
+        },
+        "2": {
+            "title": "Длинный",
+            "file": "tracks/sabliminal-na-otnosheniya/2.mp3",
+            "duration": 1200,
+            "background": "коричневый шум",
+            "hash": "8af9ebd81dd412a2192b10a9b9d23060e8e9546c"
+        }
+    },
+    "sabliminal-na-schaste": {
+        "1": {
+            "title": "Короткий",
+            "file": "tracks/sabliminal-na-schaste/1.mp3",
+            "duration": 600,
+            "background": "розовый шум",
+            "hash": "431e2b650cdd190cb1fcfc05c74348ead840c91f"
+        },
+        "2": {
+            "title": "Длинный",
+            "file": "tracks/sabliminal-na-schaste/2.mp3",
+            "duration": 1200,
+            "background": "коричневый шум",
+            "hash": "fe780cd554f1a58e89c760e0626e5f7e48b35581"
+        }
+    },
+    "sabliminal-na-son": {
+        "1": {
+            "title": "Вечерний",
+            "file": "tracks/sabliminal-na-son/1.mp3",
+            "duration": 1200,
+            "background": "коричневый шум",
+            "hash": "5ff855b3d3c1d9cfc00e15bb9e0f45991d0cc1c2"
+        },
+        "2": {
+            "title": "Долгий",
+            "file": "tracks/sabliminal-na-son/2.mp3",
+            "duration": 1800,
+            "background": "коричневый шум",
+            "hash": "29e067d42e889b36c71a86645d3e0b912ccf2780"
+        }
+    },
+    "sabliminal-na-uchebu": {
+        "1": {
+            "title": "Короткий",
+            "file": "tracks/sabliminal-na-uchebu/1.mp3",
+            "duration": 600,
+            "background": "розовый шум",
+            "hash": "87618e974c52478ec1e5ecdf4e565eba03f66a6f"
+        },
+        "2": {
+            "title": "Длинный",
+            "file": "tracks/sabliminal-na-uchebu/2.mp3",
+            "duration": 1200,
+            "background": "коричневый шум",
+            "hash": "c979aed2a266de232e7aee082be7eb0069c0ab0e"
+        }
+    },
+    "sabliminal-na-udachu": {
+        "1": {
+            "title": "Короткий",
+            "file": "tracks/sabliminal-na-udachu/1.mp3",
+            "duration": 600,
+            "background": "розовый шум",
+            "hash": "a1974582a84fd872aa31761231c75cd8f23ea38c"
+        },
+        "2": {
+            "title": "Длинный",
+            "file": "tracks/sabliminal-na-udachu/2.mp3",
+            "duration": 1200,
+            "background": "коричневый шум",
+            "hash": "a757a28a07b2aa3ce3b5b33c7881bc2645aede5b"
+        }
+    },
+    "sabliminal-na-uverennost-v-sebe": {
+        "1": {
+            "title": "Короткий",
+            "file": "tracks/sabliminal-na-uverennost-v-sebe/1.mp3",
+            "duration": 600,
+            "background": "розовый шум",
+            "hash": "6e6aaef89ea2c628d2bbbb2ffe417a763c578441"
+        },
+        "2": {
+            "title": "Длинный",
+            "file": "tracks/sabliminal-na-uverennost-v-sebe/2.mp3",
+            "duration": 1200,
+            "background": "коричневый шум",
+            "hash": "bd84b13a5f6b27b076d530ffc8c7170d0ae3ad75"
+        }
+    },
+    "sabliminal-na-zhenskuyu-energiyu": {
+        "1": {
+            "title": "Короткий",
+            "file": "tracks/sabliminal-na-zhenskuyu-energiyu/1.mp3",
+            "duration": 600,
+            "background": "розовый шум",
+            "hash": "15148864b36caa965e66d070ae252cd1cc0af1cb"
+        },
+        "2": {
+            "title": "Длинный",
+            "file": "tracks/sabliminal-na-zhenskuyu-energiyu/2.mp3",
+            "duration": 1200,
+            "background": "коричневый шум",
+            "hash": "a024452261ffc4b5fa1a40323b1f54532cd287b9"
+        }
+    }
+}

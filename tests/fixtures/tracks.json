@@ -1,0 +1,6 @@
+{
+    "first": {
+        "1": {"title": "Короткий", "file": "tracks/first/1.mp3", "duration": 125, "background": "шум", "hash": "x"},
+        "2": {"title": "Без файла", "file": "tracks/first/2.mp3", "duration": 600, "background": "шум", "hash": "x"}
+    }
+}
