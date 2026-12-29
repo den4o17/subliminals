@@ -7,6 +7,7 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('title', config('app.name'))</title>
     <meta name="description" content="@yield('description')">
+    <link rel="icon" href="/favicon.ico">
     <link rel="canonical" href="{{ url()->current() }}">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="{{ config('app.name') }}">
@@ -17,7 +18,7 @@
     @if (config('services.yandex_verification'))
         <meta name="yandex-verification" content="{{ config('services.yandex_verification') }}">
     @endif
-    @if (config('services.metrika.id'))
+    @if (config('services.metrika.id') && ! View::hasSection('metrika-off'))
         <meta name="metrika-id" content="{{ config('services.metrika.id') }}">
         <script>
             (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,"script","https://mc.yandex.ru/metrika/tag.js","ym");
@@ -70,7 +71,7 @@
             <button type="button" data-cookie-accept class="rounded-full bg-accent px-4 py-1.5 font-medium text-white hover:bg-accent-dark">Понятно</button>
         </div>
     </div>
-    @if (config('services.metrika.id'))
+    @if (config('services.metrika.id') && ! View::hasSection('metrika-off'))
         <noscript><div><img src="https://mc.yandex.ru/watch/{{ (int) config('services.metrika.id') }}" style="position:absolute; left:-9999px;" alt=""></div></noscript>
     @endif
     @stack('scripts')

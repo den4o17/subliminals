@@ -9,6 +9,12 @@ use Illuminate\Console\Command;
 
 class BuildTracks extends Command
 {
+    /**
+     * Версия алгоритма отпечатка. Меняется при правке состава полей в hash(),
+     * чтобы старые хэши в манифесте не сравнивались с новыми напрямую.
+     */
+    private const HASH_VERSION = 2;
+
     protected $signature = 'tracks:build
         {topic? : slug темы; без него собираются все темы}
         {--force : пересобрать, даже если текст и настройки не менялись}
@@ -68,6 +74,7 @@ class BuildTracks extends Command
     private function hash(array $affirmations, array $spec, ?float $voiceDb): string
     {
         return sha1(json_encode([
+            'version' => self::HASH_VERSION,
             $affirmations,
             $spec['background'],
             $spec['minutes'],
@@ -75,20 +82,34 @@ class BuildTracks extends Command
             $voiceDb ?? config('audio.voice_db'),
             config('audio.background_db'),
             config('audio.pause_seconds'),
+            config('audio.fade_seconds'),
+            config('audio.bitrate'),
+            config('audio.channels'),
             $this->ttsFingerprint(),
         ]));
     }
 
     /**
+     * Зависит только от настроек активного драйвера: правка чужого голоса
+     * или ключа не должна пересобирать готовые треки.
+     *
      * @return array<string, mixed>
      */
     private function ttsFingerprint(): array
     {
-        return [
-            'driver' => config('audio.tts.driver'),
-            'say_voice' => config('audio.tts.say.voice'),
-            'yandex_voice' => config('audio.tts.yandex.voice'),
-            'yandex_speed' => config('audio.tts.yandex.speed'),
-        ];
+        return match (config('audio.tts.driver')) {
+            'say' => [
+                'driver' => 'say',
+                'voice' => config('audio.tts.say.voice'),
+            ],
+            'yandex' => [
+                'driver' => 'yandex',
+                'voice' => config('audio.tts.yandex.voice'),
+                'speed' => config('audio.tts.yandex.speed'),
+            ],
+            default => [
+                'driver' => config('audio.tts.driver'),
+            ],
+        };
     }
 }

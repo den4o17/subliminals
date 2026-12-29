@@ -129,7 +129,7 @@ class PagesTest extends TestCase
         $this->assertSame(route('download', ['first', 1]), $tracks[0]['download_url']);
     }
 
-    public function test_sitemap_lists_home_and_topics_but_not_generator(): void
+    public function test_sitemap_lists_home_generator_topics_and_articles(): void
     {
         $this->useFixtureTopics();
 

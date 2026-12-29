@@ -117,6 +117,34 @@ class BuildTracksTest extends TestCase
             ->assertSuccessful();
     }
 
+    public function test_changing_inactive_tts_settings_does_not_force_rebuild(): void
+    {
+        $this->artisan('tracks:build', ['topic' => 'first'])->assertSuccessful();
+
+        config(['audio.tts.yandex.voice' => 'другой-голос', 'audio.tts.yandex.speed' => 1.4]);
+
+        $this->artisan('tracks:build', ['topic' => 'first'])
+            ->expectsOutputToContain('без изменений')
+            ->assertSuccessful();
+    }
+
+    public function test_changing_mix_settings_forces_rebuild(): void
+    {
+        $this->artisan('tracks:build', ['topic' => 'first'])->assertSuccessful();
+
+        foreach ([
+            ['audio.fade_seconds' => 1],
+            ['audio.bitrate' => '128k'],
+            ['audio.channels' => 1],
+        ] as $change) {
+            config($change);
+
+            $this->artisan('tracks:build', ['topic' => 'first'])
+                ->expectsOutputToContain('собран: first #1')
+                ->assertSuccessful();
+        }
+    }
+
     private function probe(string $file, string $entries): string
     {
         return trim(Process::run([

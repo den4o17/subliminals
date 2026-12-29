@@ -497,6 +497,22 @@ class GeneratorTest extends TestCase
         $this->assertSame(0, Lead::count());
     }
 
+    public function test_generation_page_does_not_load_metrika_with_secret_token(): void
+    {
+        config(['services.metrika.id' => '12345678']);
+        $generation = $this->generation();
+
+        // На обычных страницах счетчик подключен.
+        $this->get('/')->assertOk()->assertSee('mc.yandex.ru');
+
+        // А страница с секретным токеном в адресе - без счетчика.
+        $this->get($generation->url())
+            ->assertOk()
+            ->assertSee('noindex')
+            ->assertDontSee('mc.yandex.ru')
+            ->assertDontSee('ym(12345678', false);
+    }
+
     // --- очистка ---
 
     public function test_prune_removes_old_generations_with_files_and_keeps_fresh_ones(): void
@@ -514,6 +530,26 @@ class GeneratorTest extends TestCase
         $this->assertNotNull($new->fresh());
         Storage::disk('public')->assertMissing('generated/old.mp3');
         Storage::disk('public')->assertExists('generated/new.mp3');
+    }
+
+    public function test_prune_removes_leads_older_than_a_year_and_keeps_fresh_ones(): void
+    {
+        $old = Lead::create([
+            'email' => 'old@example.com', 'source' => 'paywall',
+            'consent_at' => now()->subDays(366), 'ip' => '127.0.0.1',
+        ]);
+        $old->forceFill(['created_at' => now()->subDays(366)])->save();
+        $fresh = Lead::create([
+            'email' => 'fresh@example.com', 'source' => 'paywall',
+            'consent_at' => now(), 'ip' => '127.0.0.1',
+        ]);
+
+        $this->artisan('generations:prune')
+            ->expectsOutput('Удалено лидов: 1')
+            ->assertSuccessful();
+
+        $this->assertNull($old->fresh());
+        $this->assertNotNull($fresh->fresh());
     }
 
     private function skipWithoutFfmpeg(): void
